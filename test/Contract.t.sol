@@ -6,18 +6,31 @@ import "forge-std/Test.sol";
 import "src/Contract.sol";
 
 contract TestContract is Test {
-    Contract c;
+    Mytoken c;
 
     function setUp() public {
-        c = new Contract();
+        c = new Mytoken(3);
     }
 
-    function testBar() public {
-        assertEq(uint256(1), uint256(1), "ok");
+    function testInc()public{
+        c.increment();
+        c.increment();
+        assertEq(c.num(), uint256(5), "ok");
     }
 
-    function testFoo(uint256 x) public {
-        vm.assume(x < type(uint128).max);
-        assertEq(x + x, x * 2);
+    function testDec()public{
+        c.decrement();
+        c.decrement();
+        assertTrue(c.num()==uint256(1));
     }
+
+    function testDecRevert()public{
+        c.decrement();
+        c.decrement();
+        c.decrement();
+        vm.expectRevert();
+        c.decrement();
+    }
+
+    
 }
